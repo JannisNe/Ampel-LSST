@@ -11,7 +11,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 import numpy as np
-from astropy.table import Table
+from astropy.table import Table, hstack
+from pydantic import field_validator
 
 from ampel.abstract.AbsT2Tabulator import AbsT2Tabulator
 from ampel.content.DataPoint import DataPoint
@@ -34,7 +35,22 @@ class LSSTT2Tabulator(AbsT2Tabulator):
     allow_nan_flux: bool = False
     # tag priority: lower index -> higher priority
     tags: Sequence[str | int] = ["LSST_FP", "LSST_DP"]
+    # include additional columns: (column_name, dtype)
+    extra_columns: Sequence[tuple[str, str]] | None = None
     """ """
+
+    @field_validator("extra_columns")
+    @classmethod
+    def check_dtypes(cls, v: Sequence[tuple[str, str]] | None) -> Sequence[tuple[str, str]] | None:
+        if v is None:
+            return v
+        for _, dtype_str in v:
+            try:
+                np.dtype(dtype_str)
+                continue
+            except (TypeError, ValueError) as e:
+                raise ValueError(f"{dtype_str} is not a valid dtype!") from e
+        return v
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -89,6 +105,14 @@ class LSSTT2Tabulator(AbsT2Tabulator):
                 "str",
             ),
         )
+
+        if self.extra_columns is not None:
+            extra_values = self.get_values(dps, [c[0] for c in self.extra_columns], self._tag_priority)
+            extra_table = Table(
+                {c[0]: v for c, v in zip(self.extra_columns, extra_values, strict=False)},
+                dtype=tuple([c[1] for c in extra_values]),
+            )
+            table = hstack([table, extra_table])
 
         if self.allow_nan_flux:
             return table
