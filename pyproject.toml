@@ -1,6 +1,6 @@
 [project]
 name = "ampel-lsst"
-version = "0.10.1a29"
+version = "0.10.1a30"
 description = "Legacy Survey of Space and Time support for the Ampel system"
 requires-python = ">=3.11, <4"
 authors = [
@@ -48,7 +48,7 @@ dev = [
 
 [tool.poetry]
 packages = [
-    {include = "ampel"},
+    { include = "ampel" },
 ]
 exclude = ["ampel/py.typed"]
 
@@ -72,10 +72,10 @@ filterwarnings = [
 [tool.mypy]
 namespace_packages = true
 packages = [
-  "ampel"
+    "ampel"
 ]
 plugins = [
-  "pydantic.mypy",
+    "pydantic.mypy",
 ]
 show_error_codes = true
 warn_unused_ignores = true
@@ -83,10 +83,10 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = [
-  "astropy.*",
-  "bson.*",
-  "confluent_kafka.*",
-  "sncosmo.*"
+    "astropy.*",
+    "bson.*",
+    "confluent_kafka.*",
+    "sncosmo.*"
 ]
 ignore_missing_imports = true
 
@@ -96,28 +96,28 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = [
-    "E",    # pycodestyle
-    "F",    # pyflakes
-    "I",    # isort
-    "UP",   # pyupgrade
-    "B",    # bugbear
-    "DTZ",  # datetimez
-    "T20",  # print
-    "PT",   # pytest-style
-    "RET",  # return
-    "SLF",  # self
-    "SIM",  # simplify
-    "ARG",  # unused-arguments
-    "PL",   # pylint
+    "E", # pycodestyle
+    "F", # pyflakes
+    "I", # isort
+    "UP", # pyupgrade
+    "B", # bugbear
+    "DTZ", # datetimez
+    "T20", # print
+    "PT", # pytest-style
+    "RET", # return
+    "SLF", # self
+    "SIM", # simplify
+    "ARG", # unused-arguments
+    "PL", # pylint
     "PERF", # perflint
-    "RUF",  # ruff
+    "RUF", # ruff
 ]
 ignore = [
-    "E501",    # line too long
-    "PLR09",   # too many (arguments|branches)
+    "E501", # line too long
+    "PLR09", # too many (arguments|branches)
     "PLR2004", # Magic value used in comparison
-    "RUF012",  # Mutable class attributes should be annotated with `typing.ClassVar`
-               # fine for AmpelUnit, actually (ruff has a special case for pydantic)
+    "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
+    # fine for AmpelUnit, actually (ruff has a special case for pydantic)
 ]
 
 [tool.ruff.lint.isort]
@@ -125,9 +125,9 @@ known-first-party = ["ampel"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
-    "RUF018",  # assignment in assert is just fine in tests
-    "SLF001",  # allow private member access
-    "T201",    # allow print()
+    "RUF018", # assignment in assert is just fine in tests
+    "SLF001", # allow private member access
+    "T201", # allow print()
 ]
 
 [tool.ruff.lint.flake8-unused-arguments]
